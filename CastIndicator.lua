@@ -101,6 +101,20 @@ local function UpdateSpellIndicator(spellID,indicatorFrame,texture)
         end
     end
 end
+
+--获得敌人数量
+function GetEnemyCount()
+    local count = 0
+    for i = 1, 40 do
+        local unit = "nameplate" .. i
+        if UnitExists(unit)  and UnitCanAttack("player", unit)  and not UnitIsDeadOrGhost(unit) and C_Spell.IsSpellInRange(2094, unit) then
+            count = count + 1
+        end
+    end
+    return count
+end
+
+
 -- 更新下一个技能的颜色
 local function UpdateSpellTexture(nextSpellID)
     local ranges = {{109, 117},{73, 81},{85, 93},{1, 9},{97, 105}}
@@ -109,6 +123,19 @@ local function UpdateSpellTexture(nextSpellID)
             local spellID = GetButtonSpell(i, nextSpellID)
 
             if spellID == nextSpellID then
+                
+                if spellID == 53 and  GetEnemyCount() > 1 then
+                    -- 2个人就放袖箭
+                    UpdateSpellTexture(197835)
+                    return
+                end
+
+                 if spellID == 196819 and  GetEnemyCount() > 1 then
+                    -- 2个人就放黑火药
+                    UpdateSpellTexture(319175)
+                    return
+                end
+                
                 local c = colors[i - range[1] + 1]
                 tex:SetColorTexture(c[1] / 255, c[2] / 255, c[3] / 255, 1)
                 return
@@ -139,6 +166,7 @@ local function UpdateIndicator()
     elseif class == "DEMONHUNTER" then
 		-- 邪能之刃 232893
 		UpdateSpellIndicator(232893,indicator1, tex1)
+        --UpdateSpellIndicator(198793,indicator2, tex2)
     elseif class == "WARLOCK" then
         -- 内爆 196277
         UpdateSpellIndicator(196277,indicator1, tex1)
