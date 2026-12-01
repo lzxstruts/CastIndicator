@@ -1,12 +1,7 @@
 @echo off
 setlocal EnableExtensions
 cd /d "%~dp0"
-title WoW AutoCast - Native x64 Build
 
-echo ============================================
-echo   WoW AutoCast - Native C++ x64 Build
-echo ============================================
-echo.
 
 set "VSWHERE=%ProgramFiles(x86)%\Microsoft Visual Studio\Installer\vswhere.exe"
 if not exist "%VSWHERE%" (
